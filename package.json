@@ -1,0 +1,60 @@
+{
+  "name": "bitcoin-widgets",
+  "version": "0.1.0",
+  "description": "React components for real-time Bitcoin data — price, block height, halving countdown",
+  "author": "b0rgbart3@gmail.com",
+  "license": "MIT",
+  "type": "module",
+  "files": ["dist"],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./bitcoin-price": {
+      "types": "./dist/components/BitcoinPrice/index.d.ts",
+      "import": "./dist/components/BitcoinPrice/index.js",
+      "require": "./dist/components/BitcoinPrice/index.cjs"
+    },
+    "./block-height": {
+      "types": "./dist/components/BlockHeight/index.d.ts",
+      "import": "./dist/components/BlockHeight/index.js",
+      "require": "./dist/components/BlockHeight/index.cjs"
+    },
+    "./halving-countdown": {
+      "types": "./dist/components/HalvingCountdown/index.d.ts",
+      "import": "./dist/components/HalvingCountdown/index.js",
+      "require": "./dist/components/HalvingCountdown/index.cjs"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "demo": "vite demo",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=17",
+    "react-dom": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react-dom": { "optional": false }
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsup": "^8.1.0",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.4"
+  }
+}
