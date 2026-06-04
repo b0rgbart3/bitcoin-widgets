@@ -8,6 +8,12 @@ npm install bitcoin-widgets
 
 ---
 
+## Demo
+
+[Live demo →](https://b0rgbart3.github.io/bitcoin-widgets/)
+
+---
+
 ## Components
 
 | Component | Data source | Default refresh |
