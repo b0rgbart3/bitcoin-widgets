@@ -181,7 +181,7 @@ Requires React ≥ 17.
 ## Local development
 
 ```bash
-git clone https://github.com/yourusername/bitcoin-widgets.git
+git clone https://github.com/b0rgbart3/bitcoin-widgets.git
 cd bitcoin-widgets
 npm install
 npm run demo     # Vite dev server at http://localhost:5173
