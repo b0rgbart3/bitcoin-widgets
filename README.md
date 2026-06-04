@@ -60,7 +60,9 @@ Displays the current BTC/USD price fetched from [blockchain.info](https://blockc
 | `style` | `CSSProperties` | — | Inline styles on the root element |
 | `children` | `(data, loading, error) => ReactNode` | — | Render prop for custom UI |
 
-### Custom rendering
+### Customizing data-load and error states
+
+Pass a function as `children` to take full control over what renders during each phase of the data lifecycle. The function receives `(data, loading, error)` — exactly one of these will be active at a time. This completely replaces the built-in widget UI, so `theme` and `styleOverrides` are ignored when `children` is provided.
 
 ```tsx
 <BitcoinPrice>
@@ -92,7 +94,9 @@ Displays the current Bitcoin block height fetched from [mempool.space](https://m
 | `style` | `CSSProperties` | — | Inline styles on the root element |
 | `children` | `(data, loading, error) => ReactNode` | — | Render prop for custom UI |
 
-### Custom rendering
+### Customizing data-load and error states
+
+Pass a function as `children` to take full control over what renders during each phase of the data lifecycle. The function receives `(data, loading, error)` — exactly one of these will be active at a time. This completely replaces the built-in widget UI, so `theme` and `styleOverrides` are ignored when `children` is provided.
 
 ```tsx
 <BlockHeight>
@@ -124,7 +128,9 @@ Displays blocks remaining until the next Bitcoin halving, with an estimated date
 | `style` | `CSSProperties` | — | Inline styles on the root element |
 | `children` | `(data, loading, error) => ReactNode` | — | Render prop for custom UI |
 
-### Custom rendering
+### Customizing data-load and error states
+
+Pass a function as `children` to take full control over what renders during each phase of the data lifecycle. The function receives `(data, loading, error)` — exactly one of these will be active at a time. This completely replaces the built-in widget UI, so `theme` and `styleOverrides` are ignored when `children` is provided.
 
 ```tsx
 <HalvingCountdown>
@@ -155,6 +161,55 @@ Displays blocks remaining until the next Bitcoin halving, with an estimated date
 ```
 
 > **Note:** The estimated date is based on a 10-minute average block time and will drift as actual block times vary.
+
+---
+
+## Customizing Visual Styles
+
+Every widget accepts two style props: `theme` selects a built-in preset, and `styleOverrides` surgically overrides individual parts of the widget without replacing the whole theme. Both props are ignored when the `children` render prop is used.
+
+### Themes
+
+| Value | Description |
+|---|---|
+| `minimal` | Clean, borderless default |
+| `classic` | Dark flip-board aesthetic with gold accents |
+| `tech-dark` | Dark panel with cyan/teal accents |
+| `tech-light` | Light panel with blue accents |
+| `terminal` | Green-on-black terminal look |
+
+```tsx
+<BitcoinPrice theme="terminal" />
+<BlockHeight theme="tech-dark" />
+<HalvingCountdown theme="classic" />
+```
+
+### styleOverrides slots
+
+`styleOverrides` accepts a partial object where each key maps to a named part of the widget. Pass any valid `React.CSSProperties` value — it merges on top of the active theme.
+
+| Slot | Targets |
+|---|---|
+| `container` | Outer wrapper `<div>` of the widget |
+| `label` | Small text label above the value (e.g. "Bitcoin Price") |
+| `valueRow` | Flex row containing the unit symbol and digit tiles |
+| `unit` | The ₿ or `#` symbol tile |
+| `digit` | Each individual character tile in the value display |
+| `change` | The 24h % change badge *(BitcoinPrice only)* |
+| `meta` | Estimated date line below digits *(HalvingCountdown only)* |
+
+```tsx
+<BitcoinPrice
+  theme="tech-dark"
+  styleOverrides={{
+    container: { background: '#22051e', borderColor: '#57003a' },
+    label:     { color: '#ffbefc' },
+    unit:      { color: '#e87be1' },
+    digit:     { color: '#f71ae8', textShadow: '0 0 8px rgba(247,26,232,0.6)' },
+    change:    { fontWeight: 700 },
+  }}
+/>
+```
 
 ---
 

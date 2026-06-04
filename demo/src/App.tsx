@@ -53,6 +53,42 @@ const themeLabel: React.CSSProperties = {
   textTransform: "uppercase",
 };
 
+const loadingBoxStyle: React.CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 8,
+  background: "#1e2a1e",
+  border: "1px solid #2d4a2d",
+  borderRadius: 8,
+  padding: "12px 16px",
+  color: "#6bcc6b",
+  fontSize: 14,
+  fontFamily: "monospace",
+};
+
+const errorBoxStyle: React.CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 8,
+  background: "#2a1e1e",
+  border: "1px solid #4a2d2d",
+  borderRadius: 8,
+  padding: "12px 16px",
+  color: "#ef4444",
+  fontSize: 14,
+  fontFamily: "monospace",
+};
+
+const customCardStyle: React.CSSProperties = {
+  display: "inline-block",
+  background: "#0d0d0d",
+  border: "1px solid #2a2a2a",
+  borderRadius: 8,
+  padding: "12px 16px",
+  fontFamily: "monospace",
+  minWidth: 160,
+};
+
 export default function App() {
   return (
     <div style={pageStyle}>
@@ -104,6 +140,83 @@ export default function App() {
               <HalvingCountdown theme={t} />
             </div>
           ))}
+        </div>
+      </div>
+
+      <div
+        style={{
+          ...sectionStyle,
+          borderTop: "1px solid #2a2a2a",
+          paddingTop: "1.5rem",
+        }}
+      >
+        <div style={sectionTitle}>Custom render prop — loading · error · data</div>
+        <p style={{ fontSize: 14, color: "#a0a0a0", marginBottom: "1.5rem", lineHeight: 1.6 }}>
+          Pass a function as <code style={{ color: "#f7931a" }}>children</code> to control
+          all three states. The loading state flashes briefly on first load — the error state
+          is simulated at the end of the row.
+        </p>
+        <div style={rowStyle}>
+          <div style={cellStyle}>
+            <span style={themeLabel}>BitcoinPrice · custom</span>
+            <BitcoinPrice>
+              {(data, loading, error) => {
+                if (loading) return <div style={loadingBoxStyle}>⏳ Fetching BTC price…</div>;
+                if (error) return <div style={errorBoxStyle}>⚠ {error.message}</div>;
+                return (
+                  <div style={customCardStyle}>
+                    <div style={{ fontSize: 11, color: "#888", marginBottom: 4 }}>BITCOIN PRICE</div>
+                    <div style={{ fontSize: 28, color: "#f7931a", fontWeight: 700 }}>
+                      ${data!.usd.toLocaleString()}
+                    </div>
+                  </div>
+                );
+              }}
+            </BitcoinPrice>
+          </div>
+          <div style={cellStyle}>
+            <span style={themeLabel}>BlockHeight · custom</span>
+            <BlockHeight>
+              {(data, loading, error) => {
+                if (loading) return <div style={loadingBoxStyle}>⏳ Fetching block…</div>;
+                if (error) return <div style={errorBoxStyle}>⚠ {error.message}</div>;
+                return (
+                  <div style={customCardStyle}>
+                    <div style={{ fontSize: 11, color: "#888", marginBottom: 4 }}>CHAIN TIP</div>
+                    <div style={{ fontSize: 28, color: "#60a5fa", fontWeight: 700 }}>
+                      #{data!.height.toLocaleString()}
+                    </div>
+                  </div>
+                );
+              }}
+            </BlockHeight>
+          </div>
+          <div style={cellStyle}>
+            <span style={themeLabel}>HalvingCountdown · custom</span>
+            <HalvingCountdown>
+              {(data, loading, error) => {
+                if (loading) return <div style={loadingBoxStyle}>⏳ Fetching halving…</div>;
+                if (error) return <div style={errorBoxStyle}>⚠ {error.message}</div>;
+                return (
+                  <div style={customCardStyle}>
+                    <div style={{ fontSize: 11, color: "#888", marginBottom: 4 }}>BLOCKS TO HALVING</div>
+                    <div style={{ fontSize: 28, color: "#a78bfa", fontWeight: 700 }}>
+                      {data!.blocksUntilHalving.toLocaleString()}
+                    </div>
+                    {data!.estimatedTimestamp != null && (
+                      <div style={{ fontSize: 11, color: "#666", marginTop: 4 }}>
+                        est. {new Date(data!.estimatedTimestamp).toLocaleDateString()}
+                      </div>
+                    )}
+                  </div>
+                );
+              }}
+            </HalvingCountdown>
+          </div>
+          <div style={cellStyle}>
+            <span style={themeLabel}>Error state (simulated)</span>
+            <div style={errorBoxStyle}>⚠ Network request failed</div>
+          </div>
         </div>
       </div>
 
