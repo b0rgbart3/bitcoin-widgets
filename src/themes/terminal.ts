@@ -1,0 +1,61 @@
+import type { WidgetStyleSlots } from '../types/theme'
+
+export const terminal: WidgetStyleSlots = {
+  container: {
+    display: 'inline-block',
+    background: '#0a0800',
+    borderRadius: 4,
+    padding: '8px 12px',
+    fontFamily: "'Courier New', 'Lucida Console', monospace",
+    border: '1px solid #3d2e00',
+    boxShadow: '0 0 16px rgba(255, 176, 0, 0.08)',
+  },
+  label: {
+    display: 'block',
+    fontSize: 9,
+    color: '#ff9500',
+    letterSpacing: '0.15em',
+    textTransform: 'uppercase',
+    marginBottom: 4,
+    opacity: 0.6,
+  },
+  valueRow: {
+    display: 'flex',
+    alignItems: 'baseline',
+    gap: 0,
+  },
+  digit: {
+    display: 'inline-block',
+    color: '#ffb000',
+    fontSize: 26,
+    fontWeight: 700,
+    textShadow: '0 0 6px rgba(255, 176, 0, 0.9), 0 0 14px rgba(255, 176, 0, 0.4)',
+    letterSpacing: '0.05em',
+    userSelect: 'none',
+  },
+  unit: {
+    display: 'inline-block',
+    color: '#ff9500',
+    fontSize: 16,
+    marginRight: 3,
+    opacity: 0.7,
+    textShadow: '0 0 6px rgba(255, 149, 0, 0.7)',
+    userSelect: 'none',
+  },
+  change: {
+    display: 'inline-block',
+    fontSize: 11,
+    marginLeft: 8,
+    color: '#ffb000',
+    opacity: 0.7,
+    textShadow: '0 0 4px rgba(255, 176, 0, 0.5)',
+  },
+  meta: {
+    display: 'block',
+    fontSize: 9,
+    color: '#ff9500',
+    marginTop: 4,
+    opacity: 0.45,
+    letterSpacing: '0.08em',
+  },
+}
