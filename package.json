@@ -4,6 +4,12 @@
   "description": "React components for real-time Bitcoin data — price, block height, halving countdown",
   "author": "b0rgbart3@gmail.com",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/b0rgbart3/bitcoin-widgets.git"
+  },
+  "homepage": "https://b0rgbart3.github.io/bitcoin-widgets",
+  "keywords": ["bitcoin", "react", "widget", "price", "blockchain", "halving"],
   "type": "module",
   "files": ["dist"],
   "main": "./dist/index.cjs",
@@ -36,6 +42,7 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "demo": "vite demo",
+    "build:demo": "VITE_BASE_PATH=/bitcoin-widgets/ vite build --config demo/vite.config.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "prepublishOnly": "npm run typecheck && npm run build"
